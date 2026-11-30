@@ -1,0 +1,9 @@
+services:
+  skillecho:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - skillecho-data:/app/data
+volumes:
+  skillecho-data:

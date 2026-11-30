@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillEcho: save a lifetime of skill by talking</title>
+<meta name="description" content="Experienced workers save what they know by talking. Learners ask by voice and hear it step by step.">
+<meta name="theme-color" content="#14213d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="idle">
+<a class="skip" href="#talk">Skip to the voice assistant</a>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#ffb703"/><rect x="19" y="9" width="10" height="20" rx="5" fill="#14213d"/><path d="M13 24a11 11 0 0 0 22 0M24 35v5" stroke="#14213d" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <div>
+        <h1>SkillEcho</h1>
+        <p>When experience leaves, the knowledge should stay. Just talk.</p>
+      </div>
+    </div>
+    <div class="tools-bar" role="group" aria-label="Page settings">
+      <button id="sizeDown" class="iconbtn" aria-label="Smaller text">A&minus;</button>
+      <button id="sizeUp" class="iconbtn" aria-label="Bigger text">A+</button>
+      <button id="aboutBtn" class="iconbtn wide">About &amp; privacy</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="panel talk" id="talk" aria-labelledby="talkTitle">
+    <h2 id="talkTitle" class="visually-hidden">Voice assistant</h2>
+
+    <div class="stepblock">
+      <h3><span class="num">1</span> Choose your language</h3>
+      <div class="row chips" id="langRow" role="group" aria-label="Language">
+        <button data-lang="hi-IN" class="chip on" aria-pressed="true">हिन्दी</button>
+        <button data-lang="ta-IN" class="chip" aria-pressed="false">தமிழ்</button>
+        <button data-lang="bn-IN" class="chip" aria-pressed="false">বাংলা</button>
+        <button data-lang="mr-IN" class="chip" aria-pressed="false">मराठी</button>
+        <button data-lang="te-IN" class="chip" aria-pressed="false">తెలుగు</button>
+        <button data-lang="en-IN" class="chip" aria-pressed="false">English</button>
+      </div>
+    </div>
+
+    <div class="stepblock">
+      <h3><span class="num">2</span> What do you want to do?</h3>
+      <div class="roles" id="roleRow">
+        <button id="teachBtn" class="role teach" aria-pressed="false">
+          <span class="ico" aria-hidden="true">🎤</span>
+          <span class="rt"><b>Teach</b><small>I know this work. I will tell how.</small></span>
+        </button>
+        <button id="learnBtn" class="role learn" aria-pressed="false">
+          <span class="ico" aria-hidden="true">👂</span>
+          <span class="rt"><b>Learn</b><small>I have a problem. Show me how.</small></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="stepblock">
+      <h3><span class="num">3</span> Talk to the app</h3>
+      <div id="log" class="log" aria-live="polite" aria-label="Conversation">
+        <p class="empty" id="logEmpty">Press <b>Teach</b> or <b>Learn</b>. The app will speak to you and listen. You do not need to type.</p>
+      </div>
+      <div id="caption" class="caption" aria-live="polite"></div>
+
+      <div class="micwrap">
+        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button id="mic" class="mic" aria-label="Start talking">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="6" width="14" height="25" rx="7" fill="currentColor"/><path d="M10 24a14 14 0 0 0 28 0M24 38v6" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div id="micLabel" class="miclabel">Tap the mic and talk</div>
+      </div>
+
+      <div id="quick" class="quick" hidden role="group" aria-label="Quick answers (no voice needed)">
+        <button data-say="yes" class="q yes">✔ Yes</button>
+        <button data-say="no" class="q no">✖ No</button>
+        <button data-say="next" class="q">⏭ Next</button>
+        <button data-say="repeat" class="q">🔁 Repeat</button>
+        <button data-say="slowly" class="q">🐢 Slow</button>
+        <button data-say="why" class="q">❓ Why</button>
+      </div>
+
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div id="offline" class="notice warn" role="status" hidden>You are offline. Your guide is saved on this phone and will be sent when the internet is back.</div>
+
+      <details id="typedBox" class="typed">
+        <summary>No microphone? Type instead</summary>
+        <form id="typedForm">
+          <label for="typedInput" class="visually-hidden">Type what you would say</label>
+          <input id="typedInput" autocomplete="off" placeholder="Type what you would say, then press Send">
+          <button class="btn">Send</button>
+        </form>
+      </details>
+      <div class="row center"><button id="restart" class="link">Start over</button></div>
+    </div>
+  </section>
+
+  <section class="panel guide" id="guideView" aria-label="Guide"><p class="empty">Your guide will appear here. Press <b>Learn</b> and ask a question, or open a saved guide below.</p></section>
+
+  <section class="panel library" aria-labelledby="libTitle">
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <h2 id="libTitle">Guides saved by gurus</h2>
+    <label for="search" class="visually-hidden">Search guides</label>
+    <input id="search" type="search" class="search" placeholder="Search guides: bike, MCB, paddy...">
+    <ul id="library" class="list"></ul>
+
+    <h2>Gurus wanted</h2>
+    <p class="hint">Questions learners asked that no guru has answered yet. If you know the answer, press Teach.</p>
+    <ul id="wanted" class="list"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>SkillEcho is a prototype. Demo guides are marked <b>Demo sample</b>. Never work on live electricity or chemicals without proper training.</p>
+</footer>
+
+<dialog id="profileDlg" aria-labelledby="profTitle">
+  <form method="dialog" id="profileForm">
+    <h2 id="profTitle">Before you teach</h2>
+    <p>Learners will see who recorded the guide.</p>
+    <label>Your name<input id="pName" required maxlength="60" autocomplete="name"></label>
+    <label>Your work (for example: electrician, mechanic, farmer)<input id="pTrade" maxlength="60"></label>
+    <label>Your town or city<input id="pCity" maxlength="60" autocomplete="address-level2"></label>
+    <label class="check"><input type="checkbox" id="pAgree" required> I agree that my words will be saved as text in the shared library and others can read and hear them. My voice recording is not saved.</label>
+    <div class="dlg-actions">
+      <button type="button" id="pCancel" class="btn ghost">Cancel</button>
+      <button class="btn" id="pSave">Save and start</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="aboutDlg" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">About &amp; privacy</h2>
+  <ul class="about">
+    <li><b>What we save:</b> the text of what a guru says, plus the name, work and city they give. We do not save voice recordings.</li>
+    <li><b>Who can see it:</b> every guide is shared with all users of this app.</li>
+    <li><b>Voice recognition:</b> your browser does it. In Chrome, audio is sent to Google for this. Use typing if you prefer not to.</li>
+    <li><b>Prototype:</b> demo guides and some translations were drafted with AI and need review by native speakers and trade experts. Do not rely on them for dangerous work.</li>
+    <li><b>Offline:</b> a finished guide is kept on your phone and sent when you are online again.</li>
+  </ul>
+  <div class="dlg-actions"><button class="btn" id="aboutClose">Close</button></div>
+</dialog>
+
+<script src="engine.js"></script>
+<script src="i18n.js"></script>
+<script src="flows.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

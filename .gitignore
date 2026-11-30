@@ -1,0 +1,25 @@
+node_modules
+data/db.json
+data/db.json.tmp
+.DS_Store
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Local database files
+data/*.db
+data/*.sqlite
+data/*.sqlite3

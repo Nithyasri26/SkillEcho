@@ -1,0 +1,79 @@
+[
+  {
+    "id": "sample_bike",
+    "sample": true,
+    "title": "बाइक स्टार्ट नहीं हो रही",
+    "title_en": "Bike not starting",
+    "lang": "hi-IN",
+    "guru": { "name": "Ramesh (demo sample)", "city": "Pune", "trade": "Two-wheeler mechanic" },
+    "signs": "किक मारने पर इंजन आवाज़ करता है पर चालू नहीं होता।",
+    "signs_en": "The engine cranks when you kick but does not start.",
+    "cause": "ज़्यादातर प्लग गंदा होने या पेट्रोल न पहुँचने की वजह से बाइक स्टार्ट नहीं होती।",
+    "cause_en": "Most often the spark plug is dirty or fuel is not reaching the engine.",
+    "tools": ["प्लग पाना (plug spanner)", "तार ब्रश (wire brush)"],
+    "steps": [
+      { "text": "पहले टंकी में पेट्रोल चेक करो।", "en": "First check that there is petrol in the tank.", "risky": false },
+      { "text": "इंजन ठंडा हो तो प्लग निकालकर देखो। काला या गीला हो तो ब्रश से साफ करो।", "en": "When the engine is cool, remove the spark plug. If it is black or wet, clean it with a brush.", "risky": false },
+      { "text": "प्लग को इंजन की बॉडी से छुआकर किक मारो। चिंगारी आनी चाहिए।", "en": "Touch the plug to the engine body and kick. You should see a spark.", "risky": true },
+      { "text": "चिंगारी न आए तो प्लग बदल दो।", "en": "If there is no spark, replace the plug.", "risky": false },
+      { "text": "फिर भी स्टार्ट न हो तो चोक और बैटरी चेक करो।", "en": "If it still does not start, check the choke and the battery.", "risky": false }
+    ],
+    "warnings": [
+      { "text": "गरम इंजन में प्लग मत खोलो, हाथ जल सकता है।", "en": "Do not open the plug on a hot engine, you can burn your hand.", "risky": true },
+      { "text": "प्लग को हाथ से मत पकड़ो, झटका लग सकता है।", "en": "Do not hold the plug with your bare hand, you can get a shock.", "risky": true }
+    ],
+    "tags": ["bike", "start", "nahi", "kick", "plug", "spark", "petrol", "scooter", "motorcycle", "engine", "chalu"],
+    "createdAt": "2026-11-30T00:00:00.000Z", "fixed": 0, "notFixed": 0, "thanks": 0, "needsReview": false
+  },
+  {
+    "id": "sample_mcb",
+    "sample": true,
+    "title": "MCB அடிக்கடி ட்ரிப் ஆகிறது",
+    "title_en": "MCB keeps tripping",
+    "lang": "ta-IN",
+    "guru": { "name": "Selvam (demo sample)", "city": "Chennai", "trade": "Electrician" },
+    "signs": "சுவிட்சை ஆன் செய்தவுடன் MCB கீழே விழுந்துவிடும்.",
+    "signs_en": "The MCB drops down soon after you switch something on.",
+    "cause": "ஒரே லைனில் அதிக லோடு அல்லது வயர் ஷார்ட் ஆவதால் MCB ட்ரிப் ஆகும்.",
+    "cause_en": "Too much load on one line, or a wire shorting, makes the MCB trip.",
+    "tools": ["டெஸ்டர் (tester)", "ஸ்க்ரூடிரைவர் (screwdriver)"],
+    "steps": [
+      { "text": "முதலில் மெயின் ஸ்விட்சை ஆஃப் செய்யுங்கள்.", "en": "First switch off the main switch.", "risky": true },
+      { "text": "எல்லா சுவிட்சுகளையும் ஆஃப் செய்து, MCB ஐ ஆன் செய்யுங்கள்.", "en": "Switch off all appliances, then turn the MCB on.", "risky": false },
+      { "text": "ஒவ்வொரு சாதனமாக ஒன்றொன்றாக ஆன் செய்யுங்கள். எதில் MCB ட்ரிப் ஆகிறது என்று பாருங்கள்.", "en": "Turn appliances on one by one and see which one makes the MCB trip.", "risky": false },
+      { "text": "அந்த சாதனம் அல்லது அந்த வயரிங் தான் பிரச்சினை. அதைத் தனியாக வையுங்கள்.", "en": "That appliance or its wiring is the problem. Keep it separate.", "risky": false },
+      { "text": "வயரைத் தொடும் முன் டெஸ்டரால் கரண்ட் இல்லை என்று சரிபாருங்கள்.", "en": "Before touching the wire, check with a tester that there is no current.", "risky": true }
+    ],
+    "warnings": [
+      { "text": "ஈரக் கையால் சுவிட்சைத் தொடாதீர்கள்.", "en": "Do not touch switches with wet hands.", "risky": true },
+      { "text": "மெயின் ஆஃப் செய்யாமல் வயரைத் தொடாதீர்கள்.", "en": "Never touch wires without switching off the main.", "risky": true }
+    ],
+    "tags": ["mcb", "trip", "tripping", "electric", "current", "wire", "wiring", "bijli", "fuse", "baar", "repeat"],
+    "createdAt": "2026-11-30T00:00:00.000Z", "fixed": 0, "notFixed": 0, "thanks": 0, "needsReview": false
+  },
+  {
+    "id": "sample_paddy",
+    "sample": true,
+    "title": "వరి ఆకులు పసుపు రంగులోకి మారుతున్నాయి",
+    "title_en": "Paddy leaves turning yellow",
+    "lang": "te-IN",
+    "guru": { "name": "Lakshmi (demo sample)", "city": "Guntur", "trade": "Paddy farmer" },
+    "signs": "కింది ఆకులు చివర నుండి పసుపుగా మారుతాయి.",
+    "signs_en": "The lower leaves turn yellow, starting from the tip.",
+    "cause": "నత్రజని (యూరియా) లోపం లేదా పొలంలో నీరు నిలవడం వల్ల ఇలా జరుగుతుంది.",
+    "cause_en": "Usually a nitrogen (urea) shortage, or water standing in the field.",
+    "tools": ["చేతి పంపు (hand sprayer)"],
+    "steps": [
+      { "text": "ముందు ఏ ఆకులు పసుపుగా ఉన్నాయో చూడండి, కింది ఆకులా లేక పై ఆకులా.", "en": "First see which leaves are yellow, the lower ones or the upper ones.", "risky": false },
+      { "text": "కింది ఆకులు చివర నుండి పసుపుగా ఉంటే నత్రజని తక్కువగా ఉందని అర్థం.", "en": "Lower leaves yellow from the tip means low nitrogen.", "risky": false },
+      { "text": "పొలంలో నీరు నిలిచి ఉందో లేదో చూడండి.", "en": "Check whether water is standing in the field.", "risky": false },
+      { "text": "అవసరమైతే యూరియాను కొద్దికొద్దిగా విడతలుగా వేయండి.", "en": "If needed, apply urea in small split doses.", "risky": false },
+      { "text": "మార్పు రాకపోతే స్థానిక వ్యవసాయ అధికారిని అడగండి.", "en": "If nothing changes, ask your local agriculture officer.", "risky": false }
+    ],
+    "warnings": [
+      { "text": "పురుగుమందు చల్లేటప్పుడు ముఖానికి గుడ్డ కట్టుకోండి.", "en": "Cover your face when spraying pesticide.", "risky": true }
+    ],
+    "tags": ["paddy", "dhan", "leaf", "leaves", "yellow", "peele", "patte", "crop", "fasal", "urea", "farm", "vari"],
+    "createdAt": "2026-11-30T00:00:00.000Z", "fixed": 0, "notFixed": 0, "thanks": 0, "needsReview": false
+  }
+]
